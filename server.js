@@ -49,24 +49,33 @@ app.get('/api/config', (req, res) => {
 });
 
 app.get('/api/products', (req, res) => {
-  const { q, category, store, sort, featured } = req.query;
+  const { q, category, store, sort, featured, offers, size, min_price, max_price, exclude, limit } = req.query;
   const where = ['p.active = 1'];
   const params = [];
-  if (q) { where.push('(p.name LIKE ? OR p.description LIKE ?)'); params.push(`%${q}%`, `%${q}%`); }
+  if (q) { where.push('(p.name LIKE ? OR p.description LIKE ? OR c.name LIKE ?)'); params.push(`%${q}%`, `%${q}%`, `%${q}%`); }
   if (category) { where.push('c.slug = ?'); params.push(String(category)); }
   if (store) { where.push('p.store_id = ?'); params.push(Number(store)); }
   if (featured) where.push('p.featured = 1');
-  const order = { price_asc: 'p.price ASC', price_desc: 'p.price DESC', new: 'p.id DESC' }[sort] || 'p.featured DESC, p.name';
+  if (offers) where.push('p.compare_at_price > p.price');
+  if (size) { where.push("instr(',' || p.sizes || ',', ',' || ? || ',') > 0"); params.push(String(size)); }
+  if (min_price !== undefined && min_price !== '') { where.push('p.price >= ?'); params.push(Number(min_price)); }
+  if (max_price !== undefined && max_price !== '') { where.push('p.price <= ?'); params.push(Number(max_price)); }
+  if (exclude) { where.push('p.id != ?'); params.push(Number(exclude)); }
+  const order = {
+    price_asc: 'p.price ASC', price_desc: 'p.price DESC', new: 'p.id DESC',
+    discount: '(COALESCE(p.compare_at_price, p.price) - p.price) / p.price DESC',
+  }[sort] || 'p.featured DESC, p.name';
+  const lim = Math.min(Math.max(parseInt(limit, 10) || 500, 1), 500);
   const rows = db.prepare(`
     SELECT p.*, c.name AS category_name, c.slug AS category_slug, s.name AS store_name
     FROM products p LEFT JOIN categories c ON c.id = p.category_id LEFT JOIN stores s ON s.id = p.store_id
-    WHERE ${where.join(' AND ')} ORDER BY ${order}`).all(...params);
+    WHERE ${where.join(' AND ')} ORDER BY ${order} LIMIT ${lim}`).all(...params);
   res.json(rows);
 });
 
 app.get('/api/products/:id', (req, res) => {
   const p = db.prepare(`
-    SELECT p.*, c.name AS category_name, s.name AS store_name, s.address AS store_address
+    SELECT p.*, c.name AS category_name, c.slug AS category_slug, s.name AS store_name, s.address AS store_address
     FROM products p LEFT JOIN categories c ON c.id = p.category_id LEFT JOIN stores s ON s.id = p.store_id
     WHERE p.id = ? AND p.active = 1`).get(Number(req.params.id));
   if (!p) return res.status(404).json({ error: 'Producto no encontrado' });
@@ -216,21 +225,23 @@ function productFields(b) {
   if (!(price >= 0)) throw new Error('Precio inválido');
   if (!(stock >= 0)) throw new Error('Stock inválido');
   const sizes = String(b.sizes || '').split(',').map(s => s.trim()).filter(Boolean).join(',');
-  return [name, String(b.description || ''), round2(price), stock, sizes, String(b.image_url || ''),
+  const compare = Number(b.compare_at_price);
+  const compareAt = compare > price ? round2(compare) : null; // solo se guarda si es mayor al precio actual
+  return [name, String(b.description || ''), round2(price), compareAt, stock, sizes, String(b.image_url || ''),
     b.category_id ? Number(b.category_id) : null, b.store_id ? Number(b.store_id) : null, b.featured ? 1 : 0, b.active === false || b.active === 0 ? 0 : 1];
 }
 
 app.post('/api/admin/products', requireAdmin, (req, res) => {
   try {
-    const r = db.prepare(`INSERT INTO products (name, description, price, stock, sizes, image_url, category_id, store_id, featured, active)
-        VALUES (?,?,?,?,?,?,?,?,?,?)`).run(...productFields(req.body || {}));
+    const r = db.prepare(`INSERT INTO products (name, description, price, compare_at_price, stock, sizes, image_url, category_id, store_id, featured, active)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?)`).run(...productFields(req.body || {}));
     res.status(201).json({ id: r.lastInsertRowid });
   } catch (e) { res.status(400).json({ error: e.message }); }
 });
 
 app.put('/api/admin/products/:id', requireAdmin, (req, res) => {
   try {
-    const r = db.prepare(`UPDATE products SET name=?, description=?, price=?, stock=?, sizes=?, image_url=?, category_id=?, store_id=?, featured=?, active=?
+    const r = db.prepare(`UPDATE products SET name=?, description=?, price=?, compare_at_price=?, stock=?, sizes=?, image_url=?, category_id=?, store_id=?, featured=?, active=?
         WHERE id = ?`).run(...productFields(req.body || {}), Number(req.params.id));
     if (r.changes === 0) return res.status(404).json({ error: 'Producto no encontrado' });
     res.json({ ok: true });
@@ -250,6 +261,9 @@ app.post('/api/admin/stores', requireAdmin, (req, res) => {
     .run(String(name).trim(), description || '', address || '', phone || '');
   res.status(201).json({ id: r.lastInsertRowid });
 });
+
+// Página de producto con enlace propio (para compartir): /producto/12
+app.get('/producto/:id', (req, res) => res.sendFile(path.join(__dirname, 'public', 'producto.html')));
 
 // ---------- Utilidades ----------
 // Validación de cédula ecuatoriana (algoritmo módulo 10)

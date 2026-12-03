@@ -23,9 +23,20 @@ Tienda en línea multi-tienda para los productores textiles de Atuntaqui (cantó
 **Seguridad**: precios y stock se calculan en el servidor (el cliente no puede alterarlos), descuento de stock en transacción, contraseñas con scrypt, sesiones con token, salida HTML escapada.
 
 ## Diseño
-Interfaz construida con **Bootstrap 5.3** y **Bootstrap Icons**, instalados con npm y servidos desde
-`/vendor/` (no dependen de un CDN). Tipografía Poppins (Google Fonts; si no hay internet usa la del sistema).
-Los colores de la marca están al inicio de `public/styles.css` (`--brand`, `--accent`).
+Identidad propia inspirada en el tejido andino: tipografía editorial **Fraunces** + **Manrope**, colores
+lino / rojo cochinilla / verde andino y un patrón de rombos andinos. Construida sobre **Bootstrap 5.3** y
+**Bootstrap Icons** (instalados con npm y servidos desde `/vendor/`).
+
+- Portada en mosaico, banda animada, animaciones al hacer scroll y **modo oscuro**.
+- **Página propia por producto** (`/producto/12`) para compartir por WhatsApp, con zoom, guía de tallas,
+  barra de compra fija en móvil, productos similares y vistos recientemente.
+- Agregar al carrito **eligiendo la talla desde la tarjeta**, **favoritos**, **buscador con sugerencias** y
+  **filtros** por categoría, talla, precio, taller y ofertas (los filtros quedan en la URL).
+- **Precios de oferta**: en el panel, campo "Precio anterior" → se muestra tachado con el % de descuento.
+- Barra de navegación inferior tipo app en el móvil.
+
+Colores y tipografías: variables al inicio de `public/store.css`. El panel usa `public/admin.css`.
+Código de la tienda: `public/common.js` (compartido), `public/home.js` (portada) y `public/product.js` (producto).
 
 Botón flotante de WhatsApp: define la variable `WHATSAPP` con el número de la tienda, por ejemplo
 `WHATSAPP=0991234567 npm start` (en PowerShell: `$env:WHATSAPP="0991234567"; npm.cmd start`).

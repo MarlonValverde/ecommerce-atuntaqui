@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Producto — Atuntaqui Shop</title>
+  <meta name="description" content="Ropa y textiles de los talleres de Atuntaqui, capital de la moda del Ecuador.">
+  <meta name="theme-color" content="#c8442f">
+  <script>try{var t=JSON.parse(localStorage.getItem('atq_theme'));if(t)document.documentElement.dataset.theme=t;document.documentElement.dataset.bsTheme=(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/store.css">
+</head>
+<body>
+  <div id="header"></div>
+
+  <main class="container-xxl">
+    <nav class="crumbs" id="crumbs" aria-label="Ruta"><a href="/">Inicio</a></nav>
+    <div class="row g-4 g-lg-5" id="pd">
+      <div class="col-lg-7"><div class="skel" style="aspect-ratio:4/5;border-radius:22px"></div></div>
+      <div class="col-lg-5"><div class="skel mb-3" style="height:14px;width:30%"></div><div class="skel mb-3" style="height:48px;width:90%"></div><div class="skel" style="height:28px;width:35%"></div></div>
+    </div>
+
+    <section class="section" id="relatedSec" hidden>
+      <div class="section-head reveal"><div><div class="kicker">Te puede gustar</div><h2 class="section-title">Productos <em>similares</em></h2></div></div>
+      <div class="prow" id="related"></div>
+    </section>
+    <section class="section" id="recentSec" hidden>
+      <div class="section-head reveal"><div><div class="kicker">Tu historial</div><h2 class="section-title">Vistos <em>recientemente</em></h2></div></div>
+      <div class="prow" id="recent"></div>
+    </section>
+  </main>
+
+  <div class="sticky-buy" id="stickyBuy" aria-hidden="true"></div>
+  <div id="footer"></div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/common.js"></script>
+  <script src="/product.js"></script>
+</body>
+</html>

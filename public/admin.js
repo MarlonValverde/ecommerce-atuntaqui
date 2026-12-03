@@ -168,7 +168,7 @@ async function renderProducts(el) {
     $('#prodRows').innerHTML = products.filter(p => !q || p.name.toLowerCase().includes(q)).map(p => `<tr class="${p.active ? '' : 'opacity-50'}">
       <td><div class="d-flex align-items-center gap-2">${p.image_url ? `<img class="thumb" src="${esc(p.image_url)}" alt="">` : '<div class="thumb bg-body-tertiary d-grid" style="place-items:center"><i class="bi bi-image text-body-secondary"></i></div>'}
         <div><span class="fw-semibold">${esc(p.name)}</span> ${p.featured ? '<i class="bi bi-star-fill text-warning" title="Destacado"></i>' : ''}<br><small class="text-body-secondary">#${p.id}</small></div></div></td>
-      <td>${esc(p.category_name)}</td><td class="small">${esc(p.store_name)}</td><td class="fw-semibold">${money(p.price)}</td>
+      <td>${esc(p.category_name)}</td><td class="small">${esc(p.store_name)}</td><td class="fw-semibold nowrap">${money(p.price)}${p.compare_at_price > p.price ? `<br><small class="text-body-secondary text-decoration-line-through fw-normal">${money(p.compare_at_price)}</small> <span class="badge bg-brand">-${Math.round((1 - p.price / p.compare_at_price) * 100)}%</span>` : ''}</td>
       <td><span class="badge rounded-pill ${p.stock === 0 ? 'text-bg-dark' : p.stock <= 5 ? 'bg-brand' : 'text-bg-light border'}">${p.stock}</span></td>
       <td class="small">${esc(p.sizes) || '—'}</td>
       <td>${p.active ? '<span class="badge bg-accent-soft text-accent">Visible</span>' : '<span class="badge text-bg-secondary">Oculto</span>'}</td>
@@ -180,13 +180,14 @@ async function renderProducts(el) {
   $('#prodRows').onclick = e => { const b = e.target.closest('[data-edit]'); if (b) productForm(products.find(p => p.id === Number(b.dataset.edit))); };
 }
 
-function productForm(p = { name: '', description: '', price: '', stock: 0, sizes: '', image_url: '', category_id: '', store_id: '', featured: 0, active: 1 }) {
+function productForm(p = { name: '', description: '', price: '', compare_at_price: '', stock: 0, sizes: '', image_url: '', category_id: '', store_id: '', featured: 0, active: 1 }) {
   const opt = (list, sel) => list.map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
   openModal(`<i class="bi ${p.id ? 'bi-pencil-square' : 'bi-plus-circle'} text-brand me-2"></i>${p.id ? 'Editar' : 'Nuevo'} producto`, `
     <form id="prodForm" class="row g-3">
       <div class="col-12"><label class="form-label fw-semibold small">Nombre *</label><input class="form-control" name="name" required value="${esc(p.name)}"></div>
       <div class="col-12"><label class="form-label fw-semibold small">Descripción</label><textarea class="form-control" name="description" rows="3">${esc(p.description)}</textarea></div>
       <div class="col-sm-6"><label class="form-label fw-semibold small">Precio *</label><div class="input-group"><span class="input-group-text">$</span><input class="form-control" name="price" type="number" step="0.01" min="0" required value="${esc(p.price)}"></div><div class="form-text">USD, IVA incluido</div></div>
+      <div class="col-sm-6"><label class="form-label fw-semibold small">Precio anterior (oferta)</label><div class="input-group"><span class="input-group-text">$</span><input class="form-control" name="compare_at_price" type="number" step="0.01" min="0" value="${esc(p.compare_at_price ?? '')}" placeholder="Opcional"></div><div class="form-text">Si es mayor al precio, se muestra tachado con el % de descuento.</div></div>
       <div class="col-sm-6"><label class="form-label fw-semibold small">Stock *</label><input class="form-control" name="stock" type="number" min="0" required value="${esc(p.stock)}"></div>
       <div class="col-sm-6"><label class="form-label fw-semibold small">Categoría</label><select class="form-select" name="category_id"><option value="">—</option>${opt(cache.categories, p.category_id)}</select></div>
       <div class="col-sm-6"><label class="form-label fw-semibold small">Tienda</label><select class="form-select" name="store_id"><option value="">—</option>${opt(cache.stores, p.store_id)}</select></div>

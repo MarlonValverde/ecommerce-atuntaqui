@@ -72,6 +72,10 @@ CREATE TABLE IF NOT EXISTS admins (
 );
 `);
 
+// Migraciones simples para bases de datos ya existentes
+const productCols = db.prepare('PRAGMA table_info(products)').all().map(c => c.name);
+if (!productCols.includes('compare_at_price')) db.exec('ALTER TABLE products ADD COLUMN compare_at_price REAL');
+
 function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
   const hash = crypto.scryptSync(password, salt, 64).toString('hex');
   return `${salt}:${hash}`;
@@ -128,6 +132,10 @@ function seed() {
     ['Medias de algodón (pack x6)', 'Pack de seis pares de medias tobilleras.', 7.00, 100, 'Única', 6, 3, 0],
   ];
   products.forEach(p => insProd.run(...p));
+  // Algunas ofertas de ejemplo (precio anterior tachado)
+  const offer = db.prepare('UPDATE products SET compare_at_price = ? WHERE name = ?');
+  [[28, 'Chompa con capucha unisex'], [35, 'Calentador deportivo completo'], [32, 'Cobija de doble plaza'],
+   [13, 'Bufanda de alpaca'], [24, 'Vestido casual'], [14.5, 'Pijama infantil']].forEach(o => offer.run(...o));
 
   const adminUser = process.env.ADMIN_USER || 'admin';
   const adminPass = process.env.ADMIN_PASS || 'atuntaqui2026';
