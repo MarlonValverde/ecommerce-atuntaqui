@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atuntaqui Shop — Capital de la moda del Ecuador</title>
+  <meta name="description" content="Compra en línea ropa y textiles de los productores de Atuntaqui, Imbabura.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Barra superior -->
+  <div class="topbar py-2 d-none d-md-block">
+    <div class="container d-flex justify-content-between">
+      <span><i class="bi bi-truck me-1"></i> Envío local gratis desde $60 · <i class="bi bi-cash-coin ms-2 me-1"></i> Pago contra entrega</span>
+      <span><i class="bi bi-geo-alt-fill me-1"></i> Atuntaqui, Imbabura — Capital de la moda del Ecuador</span>
+    </div>
+  </div>
+
+  <!-- Navegación -->
+  <nav class="navbar navbar-main sticky-top py-2">
+    <div class="container gap-2 flex-nowrap">
+      <a class="brand-logo" href="/"><span class="mark"><i class="bi bi-scissors"></i></span><b class="d-none d-sm-inline">Atuntaqui<span>Shop</span></b></a>
+      <form class="search-box input-group flex-grow-1 mx-lg-4" style="max-width:560px" role="search" onsubmit="event.preventDefault()">
+        <input class="form-control" id="search" type="search" placeholder="Buscar buzos, calentadores, cobijas…" aria-label="Buscar">
+        <button class="btn btn-brand" type="button" aria-label="Buscar"><i class="bi bi-search"></i></button>
+      </form>
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light rounded-pill d-none d-md-inline-flex align-items-center gap-1" id="trackBtn"><i class="bi bi-box-seam"></i> Mi pedido</button>
+        <button class="btn btn-brand rounded-pill position-relative px-3" id="cartBtn" aria-label="Carrito">
+          <i class="bi bi-bag-heart-fill"></i><span class="d-none d-lg-inline ms-1">Carrito</span>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill text-bg-dark cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Portada / carrusel -->
+  <header class="hero">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5500">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-label="Diapositiva 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <div class="hero-slide slide-1"><div class="container"><div class="row align-items-center">
+            <div class="col-lg-7 py-5">
+              <span class="eyebrow"><i class="bi bi-stars me-1"></i> Hecho en Atuntaqui</span>
+              <h1 class="display-4 fw-black mb-3">La moda de Atuntaqui, directo a tu puerta</h1>
+              <p class="lead opacity-75 mb-4">Ropa y textiles de los talleres y fábricas de la capital de la moda del Ecuador, con entrega en todo el cantón Antonio Ante.</p>
+              <a href="#catalogo" class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-brand">Ver catálogo <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="col-lg-5 text-center d-none d-lg-block"><div class="hero-icon">🧶</div></div>
+          </div></div></div>
+        </div>
+        <div class="carousel-item">
+          <div class="hero-slide slide-2"><div class="container"><div class="row align-items-center">
+            <div class="col-lg-7 py-5">
+              <span class="eyebrow"><i class="bi bi-lightning-charge-fill me-1"></i> Línea deportiva</span>
+              <h2 class="display-4 fw-black mb-3">Calentadores y ropa deportiva</h2>
+              <p class="lead opacity-75 mb-4">Conjuntos, joggers y camisetas para el colegio, el equipo o el entrenamiento.</p>
+              <button class="btn btn-light btn-lg rounded-pill px-4 fw-semibold text-accent" data-goto-cat="deportiva">Ver deportiva <i class="bi bi-arrow-right"></i></button>
+            </div>
+            <div class="col-lg-5 text-center d-none d-lg-block"><div class="hero-icon">🏃</div></div>
+          </div></div></div>
+        </div>
+        <div class="carousel-item">
+          <div class="hero-slide slide-3"><div class="container"><div class="row align-items-center">
+            <div class="col-lg-7 py-5">
+              <span class="eyebrow"><i class="bi bi-house-heart-fill me-1"></i> Para el hogar</span>
+              <h2 class="display-4 fw-black mb-3">Abrigo andino para tu casa</h2>
+              <p class="lead opacity-75 mb-4">Cobijas, sábanas y manteles bordados de los productores locales.</p>
+              <button class="btn btn-light btn-lg rounded-pill px-4 fw-semibold" style="color:#8a4b12" data-goto-cat="hogar">Ver hogar <i class="bi bi-arrow-right"></i></button>
+            </div>
+            <div class="col-lg-5 text-center d-none d-lg-block"><div class="hero-icon">🛏️</div></div>
+          </div></div></div>
+        </div>
+      </div>
+      <button class="carousel-control-prev d-none d-md-flex" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Anterior</span></button>
+      <button class="carousel-control-next d-none d-md-flex" type="button" data-bs-target="#heroCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Siguiente</span></button>
+    </div>
+  </header>
+
+  <!-- Beneficios -->
+  <section class="benefits">
+    <div class="container"><div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="benefit d-flex flex-column flex-sm-row gap-2 gap-sm-3 align-items-center text-center text-sm-start"><div class="ico bg-brand-soft text-brand"><i class="bi bi-truck"></i></div><div><div class="fw-semibold">Envío gratis</div><small class="text-body-secondary">Local desde $60</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="benefit d-flex flex-column flex-sm-row gap-2 gap-sm-3 align-items-center text-center text-sm-start"><div class="ico bg-accent-soft text-accent"><i class="bi bi-cash-stack"></i></div><div><div class="fw-semibold">Contra entrega</div><small class="text-body-secondary">Pagas al recibir</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="benefit d-flex flex-column flex-sm-row gap-2 gap-sm-3 align-items-center text-center text-sm-start"><div class="ico bg-warning-subtle text-warning-emphasis"><i class="bi bi-shop"></i></div><div><div class="fw-semibold">Productores locales</div><small class="text-body-secondary">Compra directa</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="benefit d-flex flex-column flex-sm-row gap-2 gap-sm-3 align-items-center text-center text-sm-start"><div class="ico bg-primary-subtle text-primary-emphasis"><i class="bi bi-geo-alt"></i></div><div><div class="fw-semibold">Rastrea tu pedido</div><small class="text-body-secondary">En tiempo real</small></div></div></div>
+    </div></div>
+  </section>
+
+  <main>
+    <!-- Categorías -->
+    <section class="container pt-5">
+      <h2 class="section-title h3 mb-4"><small>Explora</small>Compra por categoría</h2>
+      <div class="row g-3 row-cols-3 row-cols-md-4 row-cols-lg-7" id="categories"></div>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="container py-5" id="catalogo">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <h2 class="section-title h3 mb-0"><small>Catálogo</small><span id="catalogTitle">Todos los productos</span></h2>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <span class="text-body-secondary small me-1" id="resultInfo"></span>
+          <select class="form-select form-select-sm rounded-pill" style="width:auto" id="storeFilter" aria-label="Filtrar por tienda"><option value="">Todas las tiendas</option></select>
+          <select class="form-select form-select-sm rounded-pill" style="width:auto" id="sort" aria-label="Ordenar">
+            <option value="">Destacados</option>
+            <option value="price_asc">Precio: menor a mayor</option>
+            <option value="price_desc">Precio: mayor a menor</option>
+            <option value="new">Más nuevos</option>
+          </select>
+          <button class="btn btn-sm btn-outline-secondary rounded-pill d-none" id="clearFilters"><i class="bi bi-x-lg"></i> Limpiar</button>
+        </div>
+      </div>
+      <div class="row g-3 g-lg-4 row-cols-2 row-cols-md-3 row-cols-lg-4" id="products"></div>
+    </section>
+
+    <!-- Tiendas -->
+    <section class="bg-white py-5">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+          <h2 class="section-title h3 mb-0"><small>Productores</small>Nuestras tiendas</h2>
+          <span class="text-body-secondary small d-none d-md-inline">Toca una tienda para ver sus productos</span>
+        </div>
+        <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-5" id="stores"></div>
+      </div>
+    </section>
+
+    <!-- Historia -->
+    <section class="container py-5">
+      <div class="story p-4 p-lg-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <h2 class="fw-black mb-3">Tradición textil de Atuntaqui</h2>
+            <p class="opacity-75 mb-0">La industria textil de Atuntaqui nació alrededor de la antigua Fábrica Imbabura y hoy cientos de talleres familiares mantienen viva esa tradición. Cada compra en Atuntaqui Shop apoya directamente a los productores del cantón Antonio Ante.</p>
+          </div>
+          <div class="col-lg-5">
+            <div class="row text-center g-3">
+              <div class="col-4"><div class="stat" id="statProducts">—</div><small class="opacity-75">productos</small></div>
+              <div class="col-4"><div class="stat" id="statStores">—</div><small class="opacity-75">tiendas</small></div>
+              <div class="col-4"><div class="stat" id="statZones">—</div><small class="opacity-75">zonas de entrega</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <a class="brand-logo mb-3" href="/"><span class="mark"><i class="bi bi-scissors"></i></span><b style="color:#fff">Atuntaqui<span>Shop</span></b></a>
+          <p class="small mb-0">Tienda en línea de los productores textiles de Atuntaqui, cantón Antonio Ante, Imbabura, Ecuador. Precios en dólares (USD), IVA incluido.</p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6>Compra</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#" onclick="openTrack();return false">Rastrear pedido</a></li>
+            <li><a href="#" onclick="openCart();return false">Mi carrito</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6>Formas de pago</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><i class="bi bi-cash-coin me-2"></i>Efectivo contra entrega</li>
+            <li><i class="bi bi-bank me-2"></i>Transferencia bancaria</li>
+            <li><i class="bi bi-shop-window me-2"></i>Pago en tienda</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <div class="d-flex flex-wrap justify-content-between small gap-2">
+        <span>© <span id="year"></span> Atuntaqui Shop</span>
+        <a href="/admin.html"><i class="bi bi-lock me-1"></i>Administración</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Carrito (offcanvas) -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartDrawer" aria-labelledby="cartTitle" style="--bs-offcanvas-width:440px">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold" id="cartTitle"><i class="bi bi-bag-heart text-brand me-2"></i>Tu carrito</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body" id="cartItems"></div>
+    <div class="border-top p-3">
+      <div id="freeShip" class="mb-3"></div>
+      <div class="d-flex justify-content-between fs-5 mb-3"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <button class="btn btn-brand btn-lg w-100 rounded-pill" id="checkoutBtn">Finalizar compra <i class="bi bi-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Modal genérico -->
+  <div class="modal fade" id="appModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg" id="appModalDialog">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold" id="appModalTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body pt-2" id="appModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificaciones -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" id="toasts"></div>
+
+  <a class="wa-float d-none" id="waFloat" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><i class="bi bi-whatsapp"></i></a>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

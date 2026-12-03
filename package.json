@@ -1,0 +1,18 @@
+{
+  "name": "ecommerce-atuntaqui",
+  "version": "1.0.0",
+  "description": "E-commerce para Atuntaqui",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "reset-password": "node --no-warnings reset-password.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "express": "^4.22.3"
+  }
+}

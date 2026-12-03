@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración — Atuntaqui Shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px;
+      background: linear-gradient(135deg, #b23a48, #6b2737); }
+    .login-card { width: 100%; max-width: 400px; border: 0; border-radius: 1.25rem; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+    .admin-nav .nav-link { color: var(--ink); border-radius: 999px; padding: .5rem 1rem; font-weight: 500; }
+    .admin-nav .nav-link.active { background: var(--ink); color: #fff; }
+    .stat-card { border: 0; border-radius: 1rem; box-shadow: 0 4px 16px rgba(36,29,26,.06); }
+    .stat-card .ico { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem; }
+    .panel { border: 0; border-radius: 1rem; box-shadow: 0 4px 16px rgba(36,29,26,.06); }
+    .table > :not(caption) > * > * { padding: .75rem; }
+    .table thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #8b8078; font-weight: 600; }
+    .status-select { width: auto; font-weight: 600; text-transform: capitalize; border: 0; border-radius: 999px; }
+    .thumb { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+    .nowrap { white-space: nowrap; }
+    @media (min-width: 992px) { #tabs { width: auto !important; margin-right: auto; margin-left: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <!-- Ingreso -->
+  <section id="loginView" class="login-wrap">
+    <div class="card login-card p-4 p-sm-5">
+      <div class="text-center mb-4">
+        <div class="brand-logo justify-content-center mb-2"><span class="mark"><i class="bi bi-scissors"></i></span>Atuntaqui<span>Shop</span></div>
+        <p class="text-body-secondary mb-0">Panel de administración</p>
+      </div>
+      <form id="loginForm">
+        <div class="form-floating mb-3"><input class="form-control" id="lUser" name="username" placeholder="Usuario" required autocomplete="username"><label for="lUser"><i class="bi bi-person me-1"></i>Usuario</label></div>
+        <div class="form-floating mb-3"><input class="form-control" id="lPass" name="password" type="password" placeholder="Contraseña" required autocomplete="current-password"><label for="lPass"><i class="bi bi-key me-1"></i>Contraseña</label></div>
+        <div id="loginErr"></div>
+        <button class="btn btn-brand btn-lg w-100 rounded-pill">Entrar <i class="bi bi-box-arrow-in-right"></i></button>
+      </form>
+      <a href="/" class="d-block text-center small mt-4 text-body-secondary"><i class="bi bi-arrow-left"></i> Volver a la tienda</a>
+    </div>
+  </section>
+
+  <!-- Aplicación -->
+  <div id="appView" hidden>
+    <nav class="navbar navbar-main sticky-top">
+      <div class="container-fluid px-3 px-lg-4 gap-2">
+        <a class="brand-logo" href="/" title="Ver tienda"><span class="mark"><i class="bi bi-scissors"></i></span><b class="d-none d-sm-inline">Atuntaqui<span>Shop</span></b></a>
+        <ul class="nav admin-nav gap-1 order-3 order-lg-2 w-100 flex-nowrap overflow-auto" id="tabs">
+          <li class="nav-item"><a class="nav-link active" href="#" data-tab="dash"><i class="bi bi-speedometer2 me-1"></i>Resumen</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-tab="orders"><i class="bi bi-receipt me-1"></i>Pedidos <span class="badge rounded-pill bg-brand ms-1 d-none" id="pendingBadge"></span></a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-tab="products"><i class="bi bi-tags me-1"></i>Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#" data-tab="stores"><i class="bi bi-shop me-1"></i>Tiendas</a></li>
+        </ul>
+        <div class="dropdown order-2 order-lg-3">
+          <button class="btn btn-light rounded-pill dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle me-1"></i><span id="whoami">admin</span></button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+            <li><a class="dropdown-item" href="/" target="_blank"><i class="bi bi-shop-window me-2"></i>Ver tienda</a></li>
+            <li><a class="dropdown-item" href="#" id="pwdBtn"><i class="bi bi-key me-2"></i>Cambiar contraseña</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Salir</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main class="container-fluid px-3 px-lg-4 py-4" id="tabContent"></main>
+  </div>
+
+  <div class="modal fade" id="appModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+        <div class="modal-header border-0"><h5 class="modal-title fw-bold" id="appModalTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body pt-0" id="appModalBody"></div>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+
+  <script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
