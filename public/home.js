@@ -127,7 +127,7 @@ document.addEventListener('click', e => {
 
 Shop.onSearch = q => { state.q = q; loadCatalog(); if (q) goCatalog(); };
 
-const AVATAR_COLORS = ['#c8442f', '#2f5d50', '#b7832b', '#5b3f8c', '#2c5d8f'];
+const AVATAR_COLORS = ['#ff3d7f', '#7b4dff', '#19c9a6', '#ff8a3d', '#3ea8ff'];
 const initials = n => n.split(/\s+/).filter(w => w.length > 2).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
 function renderHome() {

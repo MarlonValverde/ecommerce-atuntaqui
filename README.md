@@ -23,8 +23,9 @@ Tienda en línea multi-tienda para los productores textiles de Atuntaqui (cantó
 **Seguridad**: precios y stock se calculan en el servidor (el cliente no puede alterarlos), descuento de stock en transacción, contraseñas con scrypt, sesiones con token, salida HTML escapada.
 
 ## Diseño
-Identidad propia inspirada en el tejido andino: tipografía editorial **Fraunces** + **Manrope**, colores
-lino / rojo cochinilla / verde andino y un patrón de rombos andinos. Construida sobre **Bootstrap 5.3** y
+Estilo **colorido y juvenil**, tipo tienda de moda rápida: tipografía redonda **Fredoka** + **Nunito**,
+colores vivos (rosa, violeta, amarillo y menta), botones grandes tipo píldora, etiquetas de oferta llamativas
+y una cuadrícula compacta (hasta 5 productos por fila). Construida sobre **Bootstrap 5.3** y
 **Bootstrap Icons** (instalados con npm y servidos desde `/vendor/`).
 
 - Portada en mosaico, banda animada, animaciones al hacer scroll y **modo oscuro**.

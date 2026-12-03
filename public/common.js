@@ -33,13 +33,14 @@ const discountPct = p => p.compare_at_price > p.price ? Math.round((1 - p.price 
 const sizesOf = p => (p.sizes ? p.sizes.split(',').filter(Boolean) : []);
 function productImage(p) {
   if (p.image_url) return esc(p.image_url);
-  const hue = (p.id * 47) % 360;
+  const PALETTE = [['#ff3d7f', '#ffb3cd'], ['#7b4dff', '#c9b8ff'], ['#ffc93c', '#fff0b8'], ['#19c9a6', '#b4f2e4'], ['#3ea8ff', '#bfe1ff'], ['#ff8a3d', '#ffd2b3']];
+  const [c1, c2] = PALETTE[p.id % PALETTE.length], [d1] = PALETTE[(p.id + 2) % PALETTE.length];
   const icon = CATEGORY_ICONS[p.category_slug] || '🧵';
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},38%,86%)"/><stop offset="1" stop-color="hsl(${(hue + 30) % 360},34%,72%)"/></linearGradient>
-    <pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 6l7 7h-4v4h4l-7 7-7-7h4v-4h-4z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/></pattern></defs>
-    <rect width="400" height="500" fill="url(#g)"/><rect width="400" height="500" fill="url(#p)"/>
-    <circle cx="200" cy="250" r="105" fill="#fff" fill-opacity=".38"/><text x="200" y="290" font-size="112" text-anchor="middle">${icon}</text></svg>`;
+    <rect width="400" height="500" fill="${c2}"/>
+    <circle cx="340" cy="70" r="120" fill="${c1}" fill-opacity=".55"/><circle cx="40" cy="460" r="90" fill="${d1}" fill-opacity=".6"/>
+    <circle cx="70" cy="90" r="10" fill="#fff" fill-opacity=".8"/><circle cx="330" cy="400" r="14" fill="#fff" fill-opacity=".7"/><circle cx="110" cy="380" r="6" fill="${c1}"/>
+    <circle cx="200" cy="250" r="112" fill="#fff"/><text x="200" y="290" font-size="112" text-anchor="middle">${icon}</text></svg>`;
   return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 }
 function remember(products) { products.forEach(p => Shop.cache.set(p.id, p)); return products; }
